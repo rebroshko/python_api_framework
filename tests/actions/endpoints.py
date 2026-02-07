@@ -11,7 +11,7 @@ USER_BY_ID = "/users/{id}"
 USER_POSTS = "/users/{id}/posts"
 USER_ALBUMS = "/users/{id}/albums"
 
-# Comments (top-level)
+# Comments
 COMMENTS = "/comments"
 
 

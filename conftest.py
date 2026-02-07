@@ -1,7 +1,7 @@
 import pytest
 
-from framework.api_client import BaseHttpClient
-from framework.config import load_config
+from core.api_helper.client import ApiClient
+from core.config import load_config
 
 
 @pytest.fixture(scope="session")
@@ -11,8 +11,8 @@ def config():
 
 
 @pytest.fixture(scope="session")
-def api_client(config) -> BaseHttpClient:
+def api_client(config) -> ApiClient:
     """Session-scoped HTTP client for JSONPlaceholder (no auth)."""
-    return BaseHttpClient(
+    return ApiClient(
         base_uri=config.base_uri,
     )

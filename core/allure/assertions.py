@@ -6,7 +6,7 @@ from hamcrest import (
     is_not,
 )
 
-from framework.decorators import allure_step_template
+from core.decorators.allure_step import allure_step_template
 
 
 @allure_step_template("Проверка: {message}")

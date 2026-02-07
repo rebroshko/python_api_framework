@@ -4,12 +4,12 @@ import allure
 import requests
 from requests import Response
 
-from framework.assertions import assert_equal
-from framework.decorators import allure_step_template
-from framework.response import ApiResponse
+from core.allure.assertions import assert_equal
+from core.decorators.allure_step import allure_step_template
+from core.api_helper.response import ApiResponse
 
 
-class BaseHttpClient:
+class ApiClient:
     """ Base HTTP client with simple Bearer token support """
 
     def __init__(
