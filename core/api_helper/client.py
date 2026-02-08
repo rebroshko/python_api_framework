@@ -117,7 +117,7 @@ class ApiClient:
         return ApiResponse(response)
 
     @allure_step_template("GET {endpoint}")
-    def get(self, endpoint: str, status: int, **kwargs: Any) -> ApiResponse:
+    def get(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
         return self._request("GET", endpoint, status=status or 200, **kwargs)
 
     @allure_step_template("POST {endpoint}")

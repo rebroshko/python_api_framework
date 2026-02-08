@@ -2,9 +2,10 @@ import allure
 import pytest
 
 from core.allure.assertions import assert_equal
+from core.endpoint.users_endpoints import USERS_LIST
 from core.models.post import PostModel
 from core.models.user import UserModel
-from tests.actions.json_placeholder_endpoints import POSTS, USERS_LIST
+from core.endpoint.post_endpoints import POSTS
 
 
 @allure.epic("Smoke")
