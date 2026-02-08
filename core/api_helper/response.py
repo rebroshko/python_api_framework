@@ -7,13 +7,14 @@ from pydantic.v1 import BaseModel
 
 T = TypeVar('T', bound=BaseModel)
 
+
 class ApiResponse:
     """
     Обёртка над Response с разными способами доступа к телу:
     - .raw — исходный Response
-    - .json() — dict/list (делегирует к raw)
+    - .json() — dict/list
     - .as_model(Model) — парсинг в Pydantic-модель
-    - .jsonpath(expr) — извлечение по JSONPath (один результат или список)
+    - .jsonpath(expr) — извлечение по JSONPath
     """
 
     def __init__(self, response: requests.Response) -> None:
@@ -40,6 +41,9 @@ class ApiResponse:
             return [model_class.parse_obj(item) for item in data]
         else:
             return model_class.parse_obj(data)
+
+    def json(self, **kwargs: Any) -> Any:
+        return self._response.json(**kwargs)
 
     # todo полноценная работа с jsonpath как в Java
     def jsonpath(self, expr: str) -> Any | list[Any] | None:

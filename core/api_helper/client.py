@@ -11,7 +11,7 @@ from core.api_helper.response import ApiResponse
 
 
 class ApiClient:
-    """ Base HTTP client with simple Bearer token support """
+    """ HTTP-клиент с поддержкой токенов Bearer """
 
     def __init__(
             self,
@@ -33,16 +33,16 @@ class ApiClient:
 
     @allure_step_template("Add header: {key} = {value}")
     def add_header(self, key: str, value: str) -> None:
-        """Add a header to the session (persists across requests)."""
+        """Дополнить хедер к сессии"""
         self.session.headers[key] = value
 
     @allure_step_template("Remove header: {key}")
     def remove_header(self, key: str) -> None:
-        """Remove a header from the session."""
+        """Удалить хедер из сессии"""
         self.session.headers.pop(key, None)
 
     def _attach_request_response(self, response: Response, body: Any) -> None:
-        """Attach request/response to Allure report."""
+        """Добавить request/response к аллюр отчету"""
         # Request
         req = response.request
         allure.attach(
@@ -68,10 +68,11 @@ class ApiClient:
         allure.attach(text, name="Response body", attachment_type=allure.attachment_type.TEXT)
 
     def _validate_status(self, actual: int, expected: int) -> None:
-        """Validate response status code."""
+        """Проверка статус кода"""
 
         if actual != expected:
             error_msg = f"Unexpected status code: {actual}. Expected: {expected}"
+            # todo logger
             print(f"\n❌ STATUS CHECK FAILED: {error_msg}")
             assert_equal(actual, expected, error_msg)
 
@@ -116,21 +117,21 @@ class ApiClient:
         return ApiResponse(response)
 
     @allure_step_template("GET {endpoint}")
-    def get(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
-        return self._request("GET", endpoint, status=status, **kwargs)
+    def get(self, endpoint: str, status: int, **kwargs: Any) -> ApiResponse:
+        return self._request("GET", endpoint, status=status or 200, **kwargs)
 
     @allure_step_template("POST {endpoint}")
     def post(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
-        return self._request("POST", endpoint, **kwargs)
+        return self._request("POST", endpoint, status=status or 200, **kwargs)
 
     @allure_step_template("PUT {endpoint}")
     def put(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
-        return self._request("PUT", endpoint, **kwargs)
+        return self._request("PUT", endpoint, status=status or 200, **kwargs)
 
     @allure_step_template("PATCH {endpoint}")
     def patch(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
-        return self._request("PATCH", endpoint, **kwargs)
+        return self._request("PATCH", endpoint, status=status or 200, **kwargs)
 
     @allure_step_template("DELETE {endpoint}")
     def delete(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
-        return self._request("DELETE", endpoint, **kwargs)
+        return self._request("DELETE", endpoint, status=status or 200, **kwargs)

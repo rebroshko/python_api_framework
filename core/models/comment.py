@@ -1,8 +1,9 @@
 from pydantic.v1 import BaseModel
 
 
-class UserModel(BaseModel):
+class CommentModel(BaseModel):
+    postId: int
     id: int
     name: str
     email: str
-    username: str | None = None
+    body: str

@@ -1,3 +1,8 @@
-from tests.actions.post import post_create_new_post, patch_edit_post
+"""Действия и эндпоинты для API-тестов."""
 
-__all__ = ["post_create_new_post", "patch_edit_post"]
+from tests.actions.post import delete_post, post_create_new_post
+
+__all__ = [
+    "delete_post",
+    "post_create_new_post",
+]

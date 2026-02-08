@@ -1,11 +1,13 @@
+import allure
+
 from core import ApiClient
 from core.api_helper.response import ApiResponse
 from core.decorators.allure_step import allure_step_template
 from core.models.post import PostModel
-from tests.actions.endpoints import POSTS_LIST, post_by_id
+from tests.actions.json_placeholder_endpoints import POSTS, post_by_id
 
 
-@allure_step_template("Запрос на создание поста")
+@allure.step("Запрос на создание поста")
 def post_create_new_post(
         api_client: ApiClient,
         title: str | None = None,
@@ -17,16 +19,9 @@ def post_create_new_post(
         body=body if body else "post_models created by API",
         userId=user_id if user_id else 1,
     )
-    return api_client.post(POSTS_LIST, json_body=body, expected_status=201)
+    return api_client.post(POSTS, status=201, json_body=body)
 
 
-@allure_step_template("Запрос на редактирование поста")
-def patch_edit_post(
-        api_client: ApiClient,
-        post_id: int,
-        title: str | None = None,
-) -> ApiResponse:
-    body = PostModel(
-        title=title if title else "Updated title only",
-    )
-    return api_client.patch(post_by_id(post_id), json_body=body, expected_status=200)
+@allure.step("Запрос на удаление поста")
+def delete_post(api_client: ApiClient, post_id: int) -> ApiResponse:
+    return api_client.delete(post_by_id(post_id), status=200)

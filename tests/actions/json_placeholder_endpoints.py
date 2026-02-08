@@ -1,7 +1,5 @@
-"""Endpoint path constants for JSONPlaceholder"""
-
 # Posts
-POSTS_LIST = "/posts"
+POSTS = "/posts"
 POST_BY_ID = "/posts/{id}"
 POST_COMMENTS = "/posts/{id}/comments"
 
