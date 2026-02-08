@@ -2,6 +2,7 @@ from typing import Any
 
 import allure
 import requests
+from pydantic.v1 import BaseModel
 from requests import Response
 
 from core.allure.assertions import assert_equal
@@ -85,9 +86,12 @@ class ApiClient:
             files: dict[str, Any] | None = None,
             headers: dict[str, str] | None = None,
             cookies: dict[str, str] | None = None,
-            expected_status: int = 200,
+            status: int = 200,
     ) -> ApiResponse:
         url = f"{self.base_uri}{endpoint}"
+
+        if json_body is not None and isinstance(json_body, BaseModel):
+            json_body = json_body.dict(exclude_none=True)
 
         all_headers = dict(self.session.headers)
         if headers:
@@ -107,26 +111,26 @@ class ApiClient:
             )
 
         self._attach_request_response(response, json_body or data)
-        self._validate_status(response.status_code, expected_status)
+        self._validate_status(response.status_code, status)
 
         return ApiResponse(response)
 
     @allure_step_template("GET {endpoint}")
-    def get(self, endpoint: str, **kwargs: Any) -> ApiResponse:
-        return self._request("GET", endpoint, **kwargs)
+    def get(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
+        return self._request("GET", endpoint, status=status, **kwargs)
 
     @allure_step_template("POST {endpoint}")
-    def post(self, endpoint: str, **kwargs: Any) -> ApiResponse:
+    def post(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
         return self._request("POST", endpoint, **kwargs)
 
     @allure_step_template("PUT {endpoint}")
-    def put(self, endpoint: str, **kwargs: Any) -> ApiResponse:
+    def put(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
         return self._request("PUT", endpoint, **kwargs)
 
     @allure_step_template("PATCH {endpoint}")
-    def patch(self, endpoint: str, **kwargs: Any) -> ApiResponse:
+    def patch(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
         return self._request("PATCH", endpoint, **kwargs)
 
     @allure_step_template("DELETE {endpoint}")
-    def delete(self, endpoint: str, **kwargs: Any) -> ApiResponse:
+    def delete(self, endpoint: str, status: int | None, **kwargs: Any) -> ApiResponse:
         return self._request("DELETE", endpoint, **kwargs)

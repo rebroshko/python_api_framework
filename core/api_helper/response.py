@@ -1,9 +1,11 @@
 from typing import Any
 
 import requests
+from typing import TypeVar, Type
 from jsonpath_ng.ext import parse as jsonpath_parse
-from pydantic import BaseModel
+from pydantic.v1 import BaseModel
 
+T = TypeVar('T', bound=BaseModel)
 
 class ApiResponse:
     """
@@ -30,21 +32,21 @@ class ApiResponse:
     def headers(self) -> requests.structures.CaseInsensitiveDict:
         return self._response.headers
 
-    def json(self, **kwargs: Any) -> Any:
-        """Тело ответа как JSON"""
-        return self._response.json(**kwargs)
-
-    def as_model(self, model_class: type[BaseModel]) -> BaseModel:
+    def as_model(self, model_class: Type[T]) -> T | list[T]:
         """Десериализовать тело ответа в Pydantic-модель."""
         data = self.json()
-        return model_class.model_validate(data)
 
+        if isinstance(data, list):
+            return [model_class.parse_obj(item) for item in data]
+        else:
+            return model_class.parse_obj(data)
+
+    # todo полноценная работа с jsonpath как в Java
     def jsonpath(self, expr: str) -> Any | list[Any] | None:
         """
         Извлечь данные по JSONPath.
         "$.id", "$.data[*].name".
         """
-
         data = self.json()
         path = jsonpath_parse(expr)
         matches = path.find(data)
