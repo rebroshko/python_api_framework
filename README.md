@@ -19,7 +19,7 @@
 │   ├── allure/
 │   │   └── assertions.py      # Ассерты Hamcrest + Allure step (assert_equal и др.)
 │   ├── decorators/
-│   │   └── allure_step.py     # Декоратор Allure step по шаблону (Java @Step style)
+│   │   └── allure_step.py     # Декоратор Allure step
 │   └── models/
 │       ├── post.py            # Pydantic-модели постов (PostModel)
 │       ├── user.py            # Pydantic-модели пользователей (UserModel)
